@@ -10,8 +10,6 @@
   --nav-bg: rgba(246, 239, 230, 0.88);
   --nav-bg-solid: #F6EFE6;
   --nav-hover-bg: rgba(156, 122, 84, 0.12);
-  --footer-bg: #261E19;
-  --footer-text: #FBF8F3;
   --accent-color: #9C7A54;
   --accent-hover: #7E5F3E;
   --btn-text: #FFFFFF;
@@ -62,7 +60,7 @@ header {
   padding: 0 20px 20px;
 }
 
-.myName { padding: 40px 0 15px; }
+.myName { padding: 40px 0 40px; }
 .myName h1 { font-size: 60px; }
 .projectsmain { margin-left: 130px; }
 .optionslinks { padding: 9px; }
@@ -294,7 +292,7 @@ footer a:hover { color: var(--accent-color); }
     opacity: 1;
   }
 
-  .projectsmain { margin-left: 0; padding-top: 58px; }
+  .projectsmain { margin-left: 0; padding-top: 20px; }
   .projectsmain > nav { padding: 0 24px 0 0; margin: 0; }
   .projectsmain > nav .fab { padding-top: 0; }
 }

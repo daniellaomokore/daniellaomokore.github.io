@@ -196,9 +196,9 @@ input:checked + .slider:before { transform: translateX(20px); }
 .navbar-nav li a { display: inline-block; padding: 6px 12px; border-radius: 6px; transition: color 0.25s ease, background-color 0.25s ease; }
 .navbar-nav li a:hover { text-decoration: none; color: var(--accent-color); background-color: var(--nav-hover-bg); }
 
-/* Social nav strip */
-nav { text-align: right; padding-top: 50px; margin-right: 3%; }
-nav a { font-size: large; }
+/* Social nav strip (scoped so it doesn't leak onto .navbar) */
+.projectsmain > nav { text-align: right; padding-top: 16px; margin-right: 3%; }
+.projectsmain > nav a { font-size: large; }
 
 /* Tables & forms */
 table { background-color: var(--surface-color); border: 1px solid var(--border-color); border-collapse: collapse; width: 50%; color: var(--text-color); margin: auto; }
@@ -269,7 +269,7 @@ footer a:hover { color: var(--accent-color); }
     -webkit-backdrop-filter: none;
     border: none;
     box-shadow: none;
-    padding: 10px 14px;
+    padding: 8px 14px;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -294,8 +294,9 @@ footer a:hover { color: var(--accent-color); }
     opacity: 1;
   }
 
-  .projectsmain { margin-left: 0; padding-top: 64px; }
-  .photo.covertwocolumns { grid-column: auto; }
+  .projectsmain { margin-left: 0; padding-top: 58px; }
+  .projectsmain > nav { padding: 0 24px 0 0; margin: 0; }
+  .projectsmain > nav .fab { padding-top: 0; }
 }
 
 /* Tablets */

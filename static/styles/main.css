@@ -1,514 +1,310 @@
 /* CSS Document */
-/* Note: Multiple Divs can belong to one class /one class , Only one Id can belong to one div */
+/* Note: Multiple Divs can belong to one class / one class, Only one Id can belong to one div */
 
-
-
-.articlelink {
-  text-decoration: underline;
-  font-weight: bold;
-}
-
-
-/*increase the side of the left margin so that the main contents of don't get hidden under the side nav bar*/
-.projectsmain{
-  margin-left: 130px;
-}
-
-.optionslinks{
-  padding: 9px;
-}
-
-.container {
-  width: 85%;
-}
-
-/*Settings for the dark mode toggle bar, theme switch & the dark mode page colour settings */
-
-.theme-switch-wrapper {
-  display: flex;
-  align-items: center;
-  position: fixed;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-}
-
-.theme-switch {
-  display: inline-block;
-  height: 24px;
-  position: relative;
-  width: 44px;
-}
-
-.theme-switch input[type="checkbox"] {
-  display: none;
-}
-
-.slider {
-  background-color: #ccc;
-  bottom: 0;
-  cursor: pointer;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  transition: .4s;
-}
-
-.slider:before {
-  background-color: white;
-  bottom: 4px;
-  content: "";
-  height: 16px;
-  left: 4px;
-  position: absolute;
-  transition: .4s;
-  width: 16px;
-}
-
-
-input:checked + .slider {
-  background-color: #2196F3;
-}
-
-input:checked + .slider:before {
-  transform: translateX(20px);
-}
-
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
+:root {
+  --bg-color: #FBF8F3;
+  --text-color: #261E19;
+  --muted-color: #78695C;
+  --border-color: #E6DDD0;
+  --surface-color: #F3ECE2;
+  --nav-bg: rgba(246, 239, 230, 0.88);
+  --nav-bg-solid: #F6EFE6;
+  --nav-hover-bg: rgba(156, 122, 84, 0.12);
+  --footer-bg: #261E19;
+  --footer-text: #FBF8F3;
+  --accent-color: #9C7A54;
+  --accent-hover: #7E5F3E;
+  --btn-text: #FFFFFF;
+  --toggle-off: #DDD2C4;
+  --toggle-on: #9C7A54;
 }
 
 body.dark-mode {
-  background-color: #1c1e23;
-  color: whitesmoke;
+  --bg-color: #14110F;
+  --text-color: #F3ECE2;
+  --muted-color: #A89685;
+  --border-color: #2F2823;
+  --surface-color: #1D1815;
+  --nav-bg: rgba(26, 21, 18, 0.88);
+  --nav-bg-solid: #1A1512;
+  --nav-hover-bg: rgba(212, 184, 149, 0.12);
+  --footer-bg: #0D0B09;
+  --footer-text: #F3ECE2;
+  --accent-color: #D4B895;
+  --accent-hover: #E5CFB3;
+  --btn-text: #14110F;
+  --toggle-off: #3A312B;
+  --toggle-on: #D4B895;
 }
 
-body.dark-mode footer {
-  background-color: #16171b;
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  text-align: center;
 }
 
-/*makes the social media icon be size xx-large and when you hover over it the size increases by 1.2*/
-.fab{
-  padding-top: 10px;
-  font-size: xx-large;
-  transition: transform 0.2s ease-in-out;
-}
-
-.fab:hover{
-  transform: scale(1.2);
-}
-
-
-
-/* The design for the button that takes users straight to the top of the webpage when clicked*/
-#back-to-top-btn {
-  display: none;
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 99;
-  font-size: 16px;
-  border: none;
-  background-color: #333;
-  color: whitesmoke;
-  cursor: pointer;
-  padding: 9px;
-  border-radius: 0.3cm;
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-}
-
-
-/* we use css grid for our contact form and email info area aswell as photo gallerys  */
-.photo-grid {
-  display: grid;
-  grid-gap: 50px; /* create gap between items (underneath) */
-  grid-template-columns: repeat(2, minmax(300px, 1fr)); /* dynamic columns with a minimum width of 300px */
-  margin: 0 auto;
-  justify-content: center; /* horizontally center items */
-  align-items: center;
-  width: 80%;
-  padding-bottom: 70px;
-  padding-top: 30px;
-}
-
-
-
-.photo-grid-top{
-  padding-top: 0px; /*override thepadding top for just the contain form and email section at the top so that it's not really far away from the 'YELLA' Heading*/
-}
-
-.photo-grid-contact{
-  grid-template-columns: 550px 1fr;
-  align-items: start;
-  padding-top: 35px;
-}
-
-
-.photo img,.photo video{
-  width: 90%; /*fill the image 90% of the space its contained in*/
-}
-
-.covertwocolumns{
-  grid-column: span 2 ;
-}
-
-
-.underline-on-hover {
-  text-decoration: none;
-  position: relative;
-  display: inline-block;
-}
-
-.underline-on-hover::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 0.5px;
-  bottom: 0;
-  left: 0;
-  background-color: whitesmoke ;
-  transform: scaleX(0);
-  transition: transform 0.3s ease-out;
-}
-
-.underline-on-hover:hover::after {
-  transform: scaleX(1);
-}
-
-
-.navbar {  
-  height: 100vh; /* Set the height to the full viewport height */
-  z-index: 9999;  /*to position the nav bar in front of other parts of the page e.g. images, videos , footer*/
-  width: min-content;
-}
-
-.navbar-nav {
-  display: block;  /*override the boostrap 'display:flex' so that the navbar lists are top to bottom (vertical) and not left to right (horizontal)*/
-  text-align: center; /*since you've gotten rid of 'display:flex', to center the nav options you use this intsead of 'justify content' and*/
-}
-
-.navbar-nav li {
-  padding: 10px;
-  line-height: 1;
-  font-family: 'Cinzel', serif;
-
-}
-
-
-.navbar-nav li a:hover {
-  text-decoration: none;
-}
-
-header{
-  font-family: 'Cinzel', serif;
-  font-size: xx-large;
-  word-spacing: 10px;
-  padding: 0 20px 20px;
-}
-
-.myName{
-  font-size: 550px;
-  padding-bottom: 15px;
-  padding-top: 40px;
-}
-  
-
-
-.myName h1 {
-  font-size: 60px;
-}
-
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-table,
-a {
+p, h1, h2, h3, h4, h5, h6, table, a {
   font-family: "Times New Roman", Times, serif;
   text-align: center;
   font-weight: normal;
 }
 
-h1 {
-  letter-spacing: 15px;
+a { text-decoration: none; color: inherit; }
+h1 { letter-spacing: 15px; }
+h5 { letter-spacing: 2px; font-size: medium; padding: 0 20px; color: var(--muted-color); }
+img { width: 70%; }
+figure { display: flex; justify-content: center; }
+
+header {
+  font-family: "Cinzel", serif;
+  font-size: xx-large;
+  word-spacing: 10px;
+  padding: 0 20px 20px;
 }
 
-h5 {
-letter-spacing: 2px;
-font-size:medium;
-padding: 0px 20px ;
+.myName { padding: 40px 0 15px; }
+.myName h1 { font-size: 60px; }
+.projectsmain { margin-left: 130px; }
+.optionslinks { padding: 9px; }
+.container { width: 85%; }
+
+.articlelink {
+  text-decoration: underline;
+  font-weight: bold;
+  text-decoration-color: var(--accent-color);
+  text-underline-offset: 3px;
 }
 
-
-
-table{
-  background-color: whitesmoke;
-  opacity: 0.95;
-  border-collapse: collapse;
-  width: 50%;
-  color: black;
+.sectionheader {
+  border-bottom: 1.5px solid var(--accent-color);
+  display: inline-block;
+  padding-bottom: 4px;
 }
 
-th, td{
-  padding: 1.5%;
-}
-
-
-body {
-  background-color: rgb(85, 150, 145);
-  color: white;
-  text-align: center;
-  /*transition: all 0.5s ease; */ /*Smooth transition for when you switch to dark mode - commented out to avoid transition between pages */
-
-
-}
-
-#back-to-top-btn:hover {
-  background-color: #424242;
-  opacity: 1;
-
-}
-
-img{
-  width: 70%;
-}
-
-figure{ 
-  display: flex;
-  justify-content: center;
-}
-
-/* This makes all the links not turn purple, and 'inherit' makes it used the same color as its parent - which is white*/
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-/*this is for the instagram icon */
-nav{
-  text-align: right;
-  padding-top: 50px;
-  margin-right: 3%;
-}
-
-nav a{
-font-size: large;
-}
-
-
-
-form {
-  width: 90%;
-}
-
-.inputField {
-  margin-top: 20px;
-  padding-left: 10px;
-  border: 1px solid #777;
-  border-radius: 10px; /*this makes the box curved*/
-  width: 100%;
-  height: 35px;
-
-}
-
-.textAreaField {
-  resize: none; /*prevent height and width from being expanded*/
-  height: 90px;
-}
-
-
-.button {
-  border-radius: 20px;
-  color: white;
-  margin-top: 18px;
-  padding: 4px;
-  background-color: palevioletred;
-  border: none;
-  cursor: pointer;
-  width: 100%;
-}
-
-.button:hover {
-  background-color: rgb(215, 79, 125);
-}
-
-table {
-  margin: auto;
-}
-
-
-
-.sectionheader{
-  border-bottom: 1.5px solid whitesmoke;
-  display: inline-block;  /*This makes the header take up only as much width as necessary, so the underline will only be under the "About" part of the header.*/
-}
-
-.aboutmetext p{
+.aboutmetext p {
   text-align: justify;
-  width: 90% auto;
+  width: 90%;
   line-height: 2;
-  margin: 0 auto;/* centers the element itself within its parent container by setting equal margins on the left and right sides.*/
+  margin: 0 auto;
   padding-top: 20px;
   font-size: large;
 }
 
-/*To make the carousel transitions smoother by increasing the duration of the transition */
-.carousel-item {
-  transition: transform 0.7s ease-in-out;
-}
+/* Dark mode toggle */
+.theme-switch-wrapper { display: flex; align-items: center; position: fixed; top: 10px; right: 10px; z-index: 1; }
+.theme-switch { display: inline-block; height: 24px; position: relative; width: 44px; }
+.theme-switch input { display: none; }
+.slider { background-color: var(--toggle-off); position: absolute; inset: 0; cursor: pointer; transition: 0.4s; }
+.slider:before { content: ""; position: absolute; width: 16px; height: 16px; left: 4px; bottom: 4px; background-color: #FFFFFF; transition: 0.4s; }
+input:checked + .slider { background-color: var(--toggle-on); }
+input:checked + .slider:before { transform: translateX(20px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
 
+/* Social icons */
+.fab { padding-top: 10px; font-size: xx-large; transition: transform 0.2s ease-in-out, color 0.2s ease; }
+.fab:hover { transform: scale(1.2); color: var(--accent-color); }
 
-.carousel-item img {
-  border-radius: 0.3cm; /*curve the sides of the images*/
-}
-
-footer {
-  background-color: rgb(37, 141, 132);
-  color: rgb(255, 255, 255);
-  padding: 12px;
-}
-
-.left-footer-padding{
-  padding-left: 105px;
-}
-
-footer a {
-  text-decoration: none;
-  color: rgb(255, 255, 255);
-
-}
-
-/*Make the navbar collapse only when the screen size is less than or equal to the width of a phone (320px) but only if the navbar is currently not shown (i.e., not collapsed)*/
-/*This ensures that the navbar is visible to users when the screen size is larger than 320px, but collapses into a burger menu when viewed on a phone screen.*/
-
- /* Add your existing CSS styles for .photo-grid and .photo here */
-
-.hover-shadow {
-  transition: 0.3s;
-}
-
-.hover-shadow:hover {
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-}
-
-/* Modal */
-.modal {
+/* Back to top button */
+#back-to-top-btn {
   display: none;
   position: fixed;
-  z-index: 1;
-  padding-top: 50px;
-  left: 0;
-  top: 0;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: var(--nav-bg-solid);
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(38, 30, 25, 0.14);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#back-to-top-btn:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--btn-text);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(38, 30, 25, 0.2);
+}
+
+#back-to-top-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+
+/* Galleries & contact grid */
+.photo-grid {
+  display: grid;
+  grid-gap: 50px;
+  grid-template-columns: repeat(2, minmax(300px, 1fr));
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  padding: 30px 0 70px;
+}
+
+.photo-grid-top { padding-top: 0; }
+.photo-grid-contact { grid-template-columns: 550px 1fr; align-items: start; padding-top: 35px; }
+.photo img, .photo video { width: 90%; }
+.covertwocolumns { grid-column: span 2; }
+
+.underline-on-hover { text-decoration: none; position: relative; display: inline-block; }
+.underline-on-hover::after {
+  content: "";
+  position: absolute;
   width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.9);
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease-out;
+}
+.underline-on-hover:hover::after { transform: scaleX(1); }
+
+/* Sidebar & burger menu */
+.navbar {
+  height: 100vh;
+  z-index: 9999;
+  width: min-content;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 4px 0 24px rgba(38, 30, 25, 0.06);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-
-.modal-content {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  max-width: 81%;
-  max-height: 81%;
+.navbar-toggler, .navbar-toggler:focus, .navbar-toggler:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  padding: 6px 10px;
 }
 
-.modal-content img {
-  display: block;
-  margin: auto;
-  max-width: 100%;
-  max-height: 100%;
-}
+.navbar-toggler:focus-visible { outline: 1.5px solid var(--accent-color); outline-offset: 3px; border-radius: 6px; }
+.navbar-nav { display: block; text-align: center; }
+.navbar-nav li { padding: 10px; line-height: 1; font-family: "Cinzel", serif; }
+.navbar-nav li a { display: inline-block; padding: 6px 12px; border-radius: 6px; transition: color 0.25s ease, background-color 0.25s ease; }
+.navbar-nav li a:hover { text-decoration: none; color: var(--accent-color); background-color: var(--nav-hover-bg); }
 
-.close {
-  color: #fff;
-  position: absolute;
-  top:15px; 
-  right: 35px; 
-  font-size: 50px; 
-  cursor: pointer;
-}
+/* Social nav strip */
+nav { text-align: right; padding-top: 50px; margin-right: 3%; }
+nav a { font-size: large; }
 
+/* Tables & forms */
+table { background-color: var(--surface-color); border: 1px solid var(--border-color); border-collapse: collapse; width: 50%; color: var(--text-color); margin: auto; }
+th, td { padding: 1.5%; border-bottom: 1px solid var(--border-color); }
+form { width: 90%; }
 
-.close:hover,
-.close:focus {
-  color: #ccc;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-
-/* Styles for screens with a maximum width of 600px (phones) */
-
-@media screen and (max-width: 600px) {
-
-  .left-footer-padding{
-    padding-left: 0px;  /* override the padding left when te screen side is small and doesnt have the side nav*/
-  }
-
-  .photo-grid{
-    grid-template-columns: repeat(1, 1fr);  /* This means that when the screen is this size of smaller the arrangement of the grid photos goes back to the default where everything is displayed in a single column*/
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .stickynavbar{  
-    height: 100vh;
-  }
-
-  .youtubeembeddedvideo {
-    width: 100%;
-    height: 169px;
-  }
-
-  .navbar {  
-  height:fit-content;
-  width: fit-content;
-  padding: 0px;
+.inputField {
+  margin-top: 20px;
+  padding-left: 10px;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  }    
-
-  .projectsmain{
-    margin-left: 0px;  /* remove the margin when using a phone since the navbar gets collapsed t0 a burger menu*/
-  }
-
-  .photo.covertwocolumns{
-    grid-column:auto   /*this resolves the issue of the first google uk pic being hidden(due to spanning the 3rd google pic across 2/2 colums) when we have a small screen size*/
-  }
-
+  width: 100%;
+  height: 35px;
+  transition: border-color 0.25s ease;
 }
+.inputField:focus { outline: none; border-color: var(--accent-color); }
+.textAreaField { resize: none; height: 90px; padding-top: 8px; }
 
-/* Styles for screens with a minimum width of 601px and a maximum width of 1024px (tablets) */
+.button {
+  border-radius: 20px;
+  color: var(--btn-text);
+  margin-top: 18px;
+  padding: 8px 16px;
+  background-color: var(--accent-color);
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+.button:hover { background-color: var(--accent-hover); }
 
-@media screen and (min-width: 601px) and (max-width: 1024px) {
-  .photo-grid {
-    grid-template-columns: repeat(1, 1fr);  /* This means that when the screen is this size of smaller the arrangement of the grid photos goes back to the default where everything is displayed in a single column*/
+/* Carousel, footer, hover & modal */
+.carousel-item { transition: transform 0.7s ease-in-out; }
+.carousel-item img { border-radius: 0.3cm; }
+footer { background-color: var(--footer-bg); color: var(--footer-text); padding: 12px; }
+.left-footer-padding { padding-left: 105px; }
+footer a { text-decoration: none; color: var(--footer-text); }
+footer a:hover { color: var(--accent-color); }
+
+.hover-shadow { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-shadow:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(38, 30, 25, 0.12); }
+
+.modal { display: none; position: fixed; inset: 0; z-index: 1; padding-top: 50px; overflow: auto; background-color: rgba(20, 17, 15, 0.94); }
+.modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 81%; max-height: 81%; }
+.modal-content img { display: block; margin: auto; max-width: 100%; max-height: 100%; }
+.close { color: #F3ECE2; position: absolute; top: 15px; right: 35px; font-size: 50px; cursor: pointer; }
+.close:hover, .close:focus { color: var(--accent-color); text-decoration: none; }
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+  .left-footer-padding { padding-left: 0; }
+  .photo-grid { grid-template-columns: 1fr; align-items: center; justify-content: center; }
+  .stickynavbar { height: 100vh; }
+  .youtubeembeddedvideo { width: 100%; height: 169px; }
+
+  .navbar {
+    width: 100%;
+    height: auto;
+    inset: 0 0 auto 0;
+    margin-right: 0;
+    background-color: transparent !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
-    justify-content: center;
   }
 
-  .youtubeembeddedvideo {
-    width: 78.2%;
-    height: 385px;
+  .navbar-toggler, .navbar-toggler:focus, .navbar-toggler:active {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
   }
 
+  .navbar-collapse { width: 100%; text-align: right; transition: height 0.18s ease; }
+  .navbar-collapse.collapsing, .navbar-collapse.show {
+    background-color: var(--nav-bg-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    opacity: 1;
+  }
+
+  .projectsmain { margin-left: 0; padding-top: 64px; }
+  .photo.covertwocolumns { grid-column: auto; }
 }
 
-/* Styles for screens with a minimum width of 1025px (desktops) */
+/* Tablets */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .photo-grid { grid-template-columns: 1fr; align-items: center; justify-content: center; }
+  .youtubeembeddedvideo { width: 78.2%; height: 385px; }
+}
 
+/* Desktops */
 @media screen and (min-width: 1025px) {
-  .sizing-for-one-video video{
-    width: 35%; /* Override the width to "auto" for phone screen size */
-  }
+  .sizing-for-one-video video { width: 35%; }
 }

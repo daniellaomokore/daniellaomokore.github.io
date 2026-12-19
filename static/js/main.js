@@ -1,197 +1,142 @@
+document.addEventListener('DOMContentLoaded', () => {
+  initSmoothScroll();
+  initBackToTop();
+  initLazyLoading();
+  initThemeToggle();
+  initContactValidation();
+});
 
-
-
-
-// JS --> THIS ALLOWS USERS TO SMOOTHLY SCROLL TO CERTAIN LINKED AREAS OF THE PAGE
-
-  // Select all links with hashes
+// Smooth scrolling for in-page hash links
+function initSmoothScroll() {
   const links = document.querySelectorAll('a[href*="#"]');
 
-  // Loop through each link and add a click event listener
-  links.forEach(link => {
-    link.addEventListener('click', event => {
-      // Prevent default link behavior
-      event.preventDefault();
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
 
-      // Get the ID of the section we want to scroll to
-      const id = link.getAttribute('href').substring(1);
+      const hashIndex = href.indexOf('#');
+      const id = href.slice(hashIndex + 1);
+      if (!id) return;
+
       const target = document.getElementById(id);
-
-      // If the target section exists, scroll to it smoothly
       if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth'
-        });
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
-
-
-
-
-// JS --> THIS ALLOWS THE USER TO USE A BUTTON TO SCROLL TO THE TOP OF THE PAGE
-
-/*
-NOTE: I've wrapped the js in 'window.onload = function()' because the below The script that defines
- the behavior of the button was being executed before the button had loaded --> causing the button not to work.
- So, To fix this, I wrap the script inside a window.onload function to make sure that it is executed only
- after the page has finished loading.
-*/
-
-window.onload = function() {
-
-
-    // Show the back-to-top button when the user scrolls down 20px from the top of the page
-    window.onscroll = function() {
-      showBackToTopButton();
-    };
-
-    function showBackToTopButton() {
-      var button = document.getElementById("back-to-top-btn");
-      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-        button.style.display = "block";
-      } else {
-        button.style.display = "none";
-      }
-    }
-
-    // Scroll to the top of the page when the user clicks the back-to-top button
-    document.getElementById("back-to-top-btn").addEventListener("click", function() {
-      scrollToTop();
-    });
-
-    function scrollToTop() {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    }
 }
 
+// Back-to-top button (uses flex to keep the circular arrow centered)
+function initBackToTop() {
+  const button = document.getElementById('back-to-top-btn');
+  if (!button) return;
 
-/* LAZY LOADING FOR IMAGES, VIDEOS, YOUTUBE VIDEOS, TWEETS AND INSTAGRAM POSTS */
+  const toggleVisibility = () => {
+    const scrollTop = document.body.scrollTop || document.documentElement.scrollTop;
+    button.style.display = scrollTop > 20 ? 'flex' : 'none';
+  };
 
+  window.addEventListener('scroll', toggleVisibility, { passive: true });
+  toggleVisibility();
 
-// Set lazy loading for images, videos, YouTube videos, tweets, and Instagram posts
-const elements = document.querySelectorAll('img, video, iframe[src*="youtube.com"], blockquote.twitter-tweet, blockquote.instagram-media');
-elements.forEach(element => {
-  element.setAttribute('loading', 'lazy');
-});
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 
+// Lazy loading for media and embeds
+function initLazyLoading() {
+  const selector = [
+    'img',
+    'video',
+    'iframe[src*="youtube.com"]',
+    'blockquote.twitter-tweet',
+    'blockquote.instagram-media',
+  ].join(', ');
 
+  document.querySelectorAll(selector).forEach((element) => {
+    if (!element.hasAttribute('loading')) {
+      element.setAttribute('loading', 'lazy');
+    }
+  });
+}
 
-
-/*THIS ENABLES THE DARK AND LIGHT MODE
-
-NOTE: I've wrapped the js in 'document.addEventListener('DOMContentLoaded', function()'
-
-This is beause, without it,  the element i'm trying to add an event listener hasn't been loaded yet.
-
-So I've wrapped my script in a DOMContentLoaded event listener to make sure the DOM has loaded before the code for the darkmode/lightmode is executed.
-
-*/
-
-document.addEventListener('DOMContentLoaded', function() {
+// Dark / light mode toggle with localStorage persistence
+function initThemeToggle() {
   const toggleSwitch = document.querySelector('#checkbox');
   const currentTheme = localStorage.getItem('theme');
 
   if (currentTheme === 'dark') {
     document.body.classList.add('dark-mode');
-    toggleSwitch.checked = true;
+    if (toggleSwitch) toggleSwitch.checked = true;
   }
 
-  function switchTheme(e) {
+  if (!toggleSwitch) return;
 
-    
-    if (e.target.checked) {
-      document.body.classList.add('dark-mode');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.body.classList.remove('dark-mode');
-      localStorage.setItem('theme', 'light');
-    }
-  }
-
-  toggleSwitch.addEventListener('change', switchTheme, false);
-});
-
-
-
-
-// CONTACT FORM INPUT VALIDATORS
-
-// Get the form element
-const form = document.querySelector('form[name="contact"]');
-
-// Get the input fields
-const nameInput = form.querySelector('input[name="name"]');
-const emailInput = form.querySelector('input[name="email"]');
-const subjectInput = form.querySelector('input[name="subject"]');
-const messageInput = form.querySelector('textarea[name="message"]');
-
-// Add event listeners to the input fields
-nameInput.addEventListener('input', validateName);
-emailInput.addEventListener('input', validateEmail);
-subjectInput.addEventListener('input', validateSubject);
-messageInput.addEventListener('input', validateMessage);
-
-// Define the validation functions
-function validateName() {
-  const name = nameInput.value.trim();
-
-  if (name === '') {
-    nameInput.setCustomValidity('Name is required');
-  } else {
-    nameInput.setCustomValidity('');
-  }
+  toggleSwitch.addEventListener('change', (event) => {
+    const isDark = event.target.checked;
+    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
 }
 
-function validateEmail() {
-  const email = emailInput.value.trim();
+// Contact form input validators (safe if form is commented out)
+function initContactValidation() {
+  const form = document.querySelector('form[name="contact"]');
+  if (!form) return;
 
-  if (email === '') {
-    emailInput.setCustomValidity('Email is required');
-  } else if (!isValidEmail(email)) {
-    emailInput.setCustomValidity('Please enter a valid email address');
-  } else {
-    emailInput.setCustomValidity('');
-  }
+  const nameInput = form.querySelector('input[name="name"]');
+  const emailInput = form.querySelector('input[name="email"]');
+  const subjectInput = form.querySelector('input[name="subject"]');
+  const messageInput = form.querySelector('textarea[name="message"]');
+
+  const validators = [
+    [
+      nameInput,
+      (value) => (value === '' ? 'Name is required' : ''),
+    ],
+    [
+      emailInput,
+      (value) => {
+        if (value === '') return 'Email is required';
+        return isValidEmail(value) ? '' : 'Please enter a valid email address';
+      },
+    ],
+    [
+      subjectInput,
+      (value) => (value === '' ? 'Subject is required' : ''),
+    ],
+    [
+      messageInput,
+      (value) => (value === '' ? 'Message is required' : ''),
+    ],
+  ];
+
+  validators.forEach(([input, getMessage]) => {
+    if (!input) return;
+    const validate = () => input.setCustomValidity(getMessage(input.value.trim()));
+    input.addEventListener('input', validate);
+  });
 }
 
-function validateSubject() {
-  const subject = subjectInput.value.trim();
-
-  if (subject === '') {
-    subjectInput.setCustomValidity('Subject is required');
-  } else {
-    subjectInput.setCustomValidity('');
-  }
-}
-
-function validateMessage() {
-  const message = messageInput.value.trim();
-
-  if (message === '') {
-    messageInput.setCustomValidity('Message is required');
-  } else {
-    messageInput.setCustomValidity('');
-  }
-}
-
-// Define a function to check if an email is valid
 function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// This ensures the first frame of the video is the thumbnail for every video
-
-
+// Modal helpers
 function openModal(src) {
-  document.getElementById('myModal').style.display = 'block';
-  document.getElementById('modalImage').src = src;
+  const modal = document.getElementById('myModal');
+  const modalImage = document.getElementById('modalImage');
+  if (!modal || !modalImage) return;
+
+  modal.style.display = 'block';
+  modalImage.src = src;
 }
 
 function closeModal() {
-  document.getElementById('myModal').style.display = 'none';
+  const modal = document.getElementById('myModal');
+  if (!modal) return;
+  modal.style.display = 'none';
 }
-
-  

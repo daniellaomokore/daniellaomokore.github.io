@@ -305,5 +305,10 @@ footer a:hover { color: var(--accent-color); }
 
 /* Desktops */
 @media screen and (min-width: 1025px) {
-  .sizing-for-one-video video { width: 30%; }
+  .sizing-for-one-video video {
+    width: 30%;
+  }
+  .sizing-for-one-photo img {
+    width: 60%;
+  }
 }

@@ -152,11 +152,6 @@ input:checked + .slider:before { transform: translateX(20px); }
 .photo-grid-contact { grid-template-columns: 550px 1fr; align-items: start; padding-top: 35px; }
 .photo img, .photo video { width: 90%; }
 .covertwocolumns { grid-column: span 2; }
-.covertwocolumns .instagram-media,
-.covertwocolumns iframe.instagram-media {
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
 
 .underline-on-hover { text-decoration: none; position: relative; display: inline-block; }
 .underline-on-hover::after {
